@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget</title>
+<meta name="description" content="A household budget book that lives on your device: add income and spending, set limits per category, and see where the money goes.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">&#8962;</span> Hearth &amp; Ledger</a>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="#/" data-route="">Dashboard</a>
+      <a href="#/transactions" data-route="transactions">Transactions</a>
+      <a href="#/budgets" data-route="budgets">Budgets</a>
+      <a href="#/family" data-route="family">Family</a>
+      <a href="#/what-if" data-route="what-if">What if</a>
+      <a href="#/insights" data-route="insights">Insights</a>
+    </nav>
+    <button id="add-btn" class="btn btn-primary" type="button">+ Add transaction</button>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite"></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Hearth &amp; Ledger</strong> keeps your household budget on your own device. Nothing leaves this browser — no account, no cloud, no tracking. Your entries are saved in this browser's local storage.</p>
+    <p class="footer-actions">
+      <button id="reset-demo" class="btn btn-ghost" type="button">Reset demo data</button>
+      <button id="clear-all" class="btn btn-ghost" type="button">Clear all data</button>
+    </p>
+  </div>
+</footer>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title">Add a transaction</h2>
+      <button id="sheet-close" class="btn btn-ghost" type="button" aria-label="Close">&times;</button>
+    </div>
+    <form id="tx-form">
+      <input type="hidden" id="f-id" value="">
+      <fieldset class="type-pick">
+        <legend>Type</legend>
+        <label><input type="radio" name="type" value="expense" checked> Spending</label>
+        <label><input type="radio" name="type" value="income"> Income</label>
+      </fieldset>
+      <label class="field">Category
+        <select id="f-category" name="category"></select>
+      </label>
+      <label class="field">Who spent it
+        <select id="f-person" name="person">
+          <option>Maya</option>
+          <option>Jordan</option>
+          <option>Lily</option>
+          <option>Noah</option>
+          <option>Biscuit</option>
+        </select>
+      </label>
+      <label class="field">Amount ($)
+        <input id="f-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+      </label>
+      <label class="field">Date
+        <input id="f-date" name="date" type="date" required>
+      </label>
+      <label class="field">Note
+        <input id="f-note" name="note" type="text" maxlength="120" placeholder="What was it? (optional)">
+      </label>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="sheet-actions">
+        <button id="sheet-cancel" class="btn btn-ghost" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
